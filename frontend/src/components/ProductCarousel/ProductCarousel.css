@@ -1,0 +1,292 @@
+/* ═══════════════════════════════════════════
+   HERO SECTION — Cofewy-style transitions
+   ═══════════════════════════════════════════ */
+
+.hero-section {
+  position: relative;
+  background: #0D0D0D;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+/* ── Morphing background ─────────────────── */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  height: 75%;
+  transition: background 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Swiper container ────────────────────── */
+.hero-swiper {
+  position: relative;
+  z-index: 1;
+  padding-top: 20px !important;
+  overflow: visible !important;
+}
+
+/* Adjacent slides: scale down + fade */
+.hero-swiper .swiper-slide {
+  transform: scale(0.82);
+  opacity: 0.55;
+  transition:
+    transform 0.52s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity   0.52s ease;
+  will-change: transform, opacity;
+}
+
+.hero-swiper .swiper-slide-active {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.hero-swiper .swiper-slide-prev,
+.hero-swiper .swiper-slide-next {
+  transform: scale(0.86);
+  opacity: 0.65;
+}
+
+/* ── Card ────────────────────────────────── */
+.hero-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  aspect-ratio: 3 / 3.2;
+  background: #1A1A1A;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.hero-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.95);
+  color: #1A0810;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 50px;
+  letter-spacing: 0.2px;
+  backdrop-filter: blur(8px);
+}
+
+/* ── Image with parallax ─────────────────── */
+.hero-img-wrap {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 110%;        /* slightly oversized for parallax room */
+  height: 110%;
+  object-fit: cover;
+  transform: translateX(-5%);   /* center offset */
+  transition: transform 0.52s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.hero-sold-out {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ── Product info — slides up + fades in ── */
+@keyframes infoReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-info {
+  position: relative;
+  z-index: 2;
+  padding: 18px 24px 4px;
+  animation: infoReveal 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.hero-name-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: #ffffff;
+  line-height: 1.2;
+  flex: 1;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.hero-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFB347;
+  white-space: nowrap;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.hero-desc {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.5;
+}
+
+/* ── Dots ────────────────────────────────── */
+.hero-dots {
+  display: flex;
+  justify-content: center;
+  padding: 14px 0 2px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Override Swiper pagination colors for dark bg */
+.hero-section .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.3) !important;
+  opacity: 1 !important;
+  width: 6px !important;
+  height: 6px !important;
+  transition: all 0.3s !important;
+}
+
+.hero-section .swiper-pagination-bullet-active {
+  background: #FFB347 !important;
+  width: 22px !important;
+  border-radius: 3px !important;
+}
+
+/* ── Add button ──────────────────────────── */
+.hero-actions {
+  position: relative;
+  z-index: 2;
+  padding: 16px 24px 24px;
+}
+
+.hero-add-btn {
+  width: 100%;
+  padding: 15px;
+  border-radius: 18px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  border: none;
+  transition: all 0.2s;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.3px;
+}
+
+.hero-add-btn:active {
+  transform: scale(0.97);
+}
+
+.hero-add-btn:disabled {
+  background: #555 !important;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ── Mini list ───────────────────────────── */
+.mini-list-wrap {
+  position: relative;
+  z-index: 2;
+  padding: 0 0 28px;
+  background: #0D0D0D;
+}
+
+.mini-list-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0 24px 12px;
+}
+
+.mini-list {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 24px 8px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.mini-list::-webkit-scrollbar { display: none; }
+
+.mini-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 8px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.mini-item-active {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.mini-img-wrap {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.mini-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.mini-item:active .mini-img {
+  transform: scale(1.08);
+}
+
+.mini-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  text-align: center;
+  max-width: 62px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-price {
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFB347;
+}

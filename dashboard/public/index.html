@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — Doce Fatia Carol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <span class="brand-icon">🎂</span>
+    <div>
+      <div class="brand-name">Doce Fatia</div>
+      <div class="brand-sub">Painel da Carol</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <button class="nav-btn active" data-tab="produtos">
+      <span>🍰</span> Cardápio
+    </button>
+    <button class="nav-btn" data-tab="pedidos">
+      <span>📦</span> Pedidos
+      <span class="badge-novos" id="badge-novos" style="display:none">0</span>
+    </button>
+    <button class="nav-btn" data-tab="agendamento">
+      <span>📅</span> Agendamentos
+    </button>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="http://localhost:3001" target="_blank" class="preview-link">
+      👁 Ver Vitrine
+    </a>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- ── CARDÁPIO ── -->
+  <section id="tab-produtos" class="tab active">
+    <div class="page-header">
+      <div>
+        <h1>Cardápio</h1>
+        <p>Gerencie as fatias e produtos disponíveis</p>
+      </div>
+      <button class="btn-primary" onclick="openModal()">+ Novo Produto</button>
+    </div>
+
+    <div id="produtos-grid" class="produtos-grid">
+      <div class="loading">Carregando...</div>
+    </div>
+  </section>
+
+  <!-- ── PEDIDOS ── -->
+  <section id="tab-pedidos" class="tab">
+    <div class="page-header">
+      <div>
+        <h1>Pedidos</h1>
+        <p>Central de pedidos recebidos</p>
+      </div>
+      <button class="btn-outline" onclick="loadPedidos()">↻ Atualizar</button>
+    </div>
+    <div id="pedidos-list" class="pedidos-list">
+      <div class="loading">Carregando...</div>
+    </div>
+  </section>
+
+  <!-- ── AGENDAMENTOS ── -->
+  <section id="tab-agendamento" class="tab">
+    <div class="page-header">
+      <div>
+        <h1>Agendamento de Posts</h1>
+        <p>Programe publicações para o Instagram e WhatsApp</p>
+      </div>
+    </div>
+    <div class="agendamento-card">
+      <div class="agendamento-icon">📸</div>
+      <h3>Em breve</h3>
+      <p>Módulo de agendamento automático de posts em desenvolvimento.<br/>
+      Conecte-se à API do Instagram para ativar.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Modal Novo Produto -->
+<div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-title">Novo Produto</h2>
+      <button onclick="closeModal()" class="modal-close">✕</button>
+    </div>
+    <form id="form-produto" onsubmit="saveProduto(event)">
+      <div class="form-group">
+        <label>Nome</label>
+        <input type="text" id="f-nome" required placeholder="Ex: Torta de Maracujá" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preço (R$)</label>
+          <input type="number" id="f-preco" step="0.5" min="0" required placeholder="18.00" />
+        </div>
+        <div class="form-group">
+          <label>Categoria</label>
+          <select id="f-categoria">
+            <option value="fatia">Fatia / Torta</option>
+            <option value="bolo">Bolo Inteiro</option>
+            <option value="doce">Doce / Brigadeiro</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Descrição</label>
+        <textarea id="f-desc" rows="2" placeholder="Descrição breve do produto..."></textarea>
+      </div>
+      <input type="hidden" id="f-id" />
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" onclick="closeModal()">Cancelar</button>
+        <button type="submit" class="btn-primary">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Som de alerta -->
+<audio id="alert-sound" preload="auto">
+  <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2xBJiVQgt/funtHJCRFdc/bqlg8IiZNdcvYp1M4HyNMdcbVpE8zHCNNd8HRn0oqFyNRfL3NoUQoFSJVhLnKnT8mFSFXjbfHmToiEyBbmrTDlTMcEB5hobHAmS0VDRxoqr6Spi8aDhhrtr6OoioQCxhyvr2MnSULCBZ9wr2JmCEJBhSKx7yHkx0HA..." />
+</audio>
+
+<script src="app.js"></script>
+</body>
+</html>

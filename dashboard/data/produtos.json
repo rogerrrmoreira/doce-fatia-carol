@@ -1,0 +1,8 @@
+[
+  { "id": 1, "nome": "Red Velvet Supreme", "preco": 18.00, "categoria": "fatia", "disponivel": true, "descricao": "Camadas de massa aveludada com cream cheese irresistível" },
+  { "id": 2, "nome": "Cheesecake de Morango", "preco": 20.00, "categoria": "fatia", "disponivel": true, "descricao": "Base crocante, creme suave e calda de morango fresco" },
+  { "id": 3, "nome": "Torta de Brigadeiro", "preco": 16.00, "categoria": "fatia", "disponivel": true, "descricao": "Bolo de chocolate com recheio e cobertura de brigadeiro gourmet" },
+  { "id": 4, "nome": "Torta de Limão", "preco": 17.00, "categoria": "fatia", "disponivel": true, "descricao": "Massa amanteigada, creme azedinho e merengue tostado" },
+  { "id": 5, "nome": "Brownie Nutella", "preco": 15.00, "categoria": "fatia", "disponivel": true, "descricao": "Brownie denso de chocolate com recheio cremoso de Nutella" },
+  { "id": 6, "nome": "Naked Cake Morango", "preco": 22.00, "categoria": "fatia", "disponivel": true, "descricao": "Bolo rústico com morangos frescos e chantilly artesanal" }
+]

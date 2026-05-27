@@ -1,0 +1,37 @@
+[
+  {
+    "nome": "chocolatuda",
+    "descricao": "Chocolatuda — Massa chocolate, mousse de chocolate e brigadeiro",
+    "arquivo": "/fotos/chocolatuda.jpg"
+  },
+  {
+    "nome": "nata_morango",
+    "descricao": "Torta nata com morango — Massa baunilha, nata com morangos e creme de ovos",
+    "arquivo": "/fotos/nata_morango.jpg"
+  },
+  {
+    "nome": "personalizada_mousse",
+    "descricao": "Torta personalizada — Mousse de chocolate, brigadeiro e 4 leites",
+    "arquivo": "/fotos/personalizada_mousse.jpg"
+  },
+  {
+    "nome": "branquinho_morango",
+    "descricao": "Torta branquinho — Ganache meio amargo, brigadeiro e morangos",
+    "arquivo": "/fotos/branquinho_morango.jpg"
+  },
+  {
+    "nome": "4leites_brigadeiro",
+    "descricao": "Torta 4 leites — Massa chocolate, 4 leites e brigadeiro meio amargo",
+    "arquivo": "/fotos/4leites_brigadeiro.jpg"
+  },
+  {
+    "nome": "mousse_ninho_maracuja",
+    "descricao": "Torta especial — Mousse de ninho, brigadeiro de maracujá e brigadeiro",
+    "arquivo": "/fotos/mousse_ninho_maracuja.jpg"
+  },
+  {
+    "nome": "coco_abacaxi",
+    "descricao": "Torta coco e abacaxi — Massa baunilha, coco cremoso e abacaxi",
+    "arquivo": "/fotos/coco_abacaxi.jpg"
+  }
+]

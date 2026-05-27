@@ -1,0 +1,38 @@
+.hero-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 24px;
+  background: linear-gradient(135deg, #fff0f5 0%, #ffe4ef 50%, #fff8f0 100%);
+  margin: 0 0 4px;
+}
+
+.hero-title {
+  font-size: 28px;
+  color: var(--dark);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.hero-sub {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.hero-emoji {
+  font-size: 72px;
+  filter: drop-shadow(0 8px 16px rgba(212,57,106,0.2));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.section-divider {
+  height: 8px;
+  background: var(--pink-pale);
+  margin: 4px 0;
+}

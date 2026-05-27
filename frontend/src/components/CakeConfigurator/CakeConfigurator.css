@@ -1,0 +1,164 @@
+.config-section {
+  padding: 8px 0 24px;
+  background: var(--bg);
+  border-radius: 28px 28px 0 0;
+  margin-top: -4px;
+  position: relative;
+  z-index: 2;
+}
+
+.config-header {
+  padding: 0 20px 16px;
+}
+
+.config-title { font-size: 22px; color: var(--dark); }
+
+.config-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.config-card {
+  margin: 0 20px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.config-group { display: flex; flex-direction: column; gap: 10px; }
+
+.config-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.config-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ─── Size grid ─────────────────────────── */
+.size-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.size-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: var(--pink-pale);
+  transition: all 0.2s;
+  gap: 3px;
+}
+
+.size-btn.active {
+  border-color: var(--pink);
+  background: #ffe8ef;
+}
+
+.size-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.size-fatias {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* ─── Chips ─────────────────────────────── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 7px 14px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--pink-pale);
+  color: var(--text-muted);
+  border: 2px solid transparent;
+  transition: all 0.18s;
+}
+
+.chip.active {
+  background: var(--pink);
+  color: #fff;
+  border-color: var(--pink);
+}
+
+.chip-extra {
+  font-size: 10px;
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+/* ─── Footer ────────────────────────────── */
+.config-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4px;
+  border-top: 1px solid var(--pink-pale);
+  gap: 12px;
+}
+
+.config-price-wrap { display: flex; flex-direction: column; }
+
+.config-price-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.config-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--pink);
+  transition: all 0.3s;
+}
+
+.config-add-btn {
+  flex-shrink: 0;
+  padding: 13px 20px;
+  border-radius: 14px;
+  background: var(--pink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.25s;
+  box-shadow: 0 6px 18px rgba(212,57,106,0.3);
+  white-space: nowrap;
+}
+
+.config-add-btn:active { transform: scale(0.96); }
+
+.config-add-btn.added {
+  background: #2E7D32;
+  box-shadow: 0 6px 18px rgba(46,125,50,0.3);
+}

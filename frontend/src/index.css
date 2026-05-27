@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink:       #D4396A;
+  --pink-light: #F7A6C1;
+  --pink-pale:  #FFF0F5;
+  --gold:       #C9975A;
+  --dark:       #1A0810;
+  --text:       #2D1419;
+  --text-muted: #7A5060;
+  --bg:         #FFF8FA;
+  --card:       #FFFFFF;
+  --radius:     20px;
+  --shadow:     0 8px 32px rgba(212,57,106,0.12);
+  --shadow-lg:  0 16px 48px rgba(212,57,106,0.20);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #0D0D0D;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+  max-width: 430px;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+button { cursor: pointer; border: none; font-family: 'Nunito', sans-serif; }
+
+img { display: block; max-width: 100%; }
+
+.swiper-pagination-bullet {
+  background: var(--pink-light) !important;
+  opacity: 1 !important;
+  width: 6px !important;
+  height: 6px !important;
+  transition: all 0.3s !important;
+}
+.swiper-pagination-bullet-active {
+  background: var(--pink) !important;
+  width: 20px !important;
+  border-radius: 3px !important;
+}
